@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f1f4f3">
+  <meta name="description" content="新能源汽车冷却液排放工具交互展台：圆形加强筋 HDPE 塑料接液盆与透明编织快插冷却液排放管。">
+  <title>EV 冷却液排放工具 · 三维交互展台</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./coolant.css">
+</head>
+<body>
+  <main>
+    <canvas id="coolant" tabindex="0" aria-label="新能源汽车冷却液排放工具三维模型。拖动旋转，滚轮缩放，R 键复位。"></canvas>
+    <header>
+      <h1>EV COOLANT<span>冷却液排放工具</span></h1>
+      <p class="spec-line">17L 加强筋 HDPE 接液盆（Ø444×144mm） · Ø19mm 透明编织排放管 &amp; VDA 快插球阀</p>
+      <p id="channel-hint" aria-live="polite" hidden></p>
+    </header>
+    <div id="status" role="status">正在搭建三维展台…</div>
+
+    <div class="top-actions">
+      <div class="part-tabs" role="group" aria-label="部件切换">
+        <button type="button" data-part="assembly" aria-pressed="true">组合总成</button>
+        <button type="button" data-part="pan" aria-pressed="false">塑料接液盆</button>
+        <button type="button" data-part="hose" aria-pressed="false">冷却液排放管</button>
+      </div>
+      <button id="four-view-btn" type="button" aria-pressed="false">四视图检视</button>
+    </div>
+
+    <footer>
+      <nav aria-label="观察机位">
+        <button type="button" data-view="hero" aria-pressed="true">组合主视角</button>
+        <button type="button" data-view="ref" aria-pressed="false">接液盆参考</button>
+        <button type="button" data-view="hose" aria-pressed="false">快插头近景</button>
+        <button type="button" data-view="top" aria-pressed="false">俯视</button>
+        <button type="button" data-view="side" aria-pressed="false">正侧</button>
+      </nav>
+      <button id="effects" type="button" aria-pressed="true">环境遮蔽<i aria-hidden="true"></i></button>
+      <div class="display-tools">
+        <label class="channel-control" for="channel">
+          <span>显示通道</span>
+          <select id="channel">
+            <option value="beauty">最终成片</option>
+            <option value="clay" data-hint="白模 · 中性哑光材质下检查轮廓、加强筋与软管形体">白模</option>
+            <option value="albedo" data-hint="基础色 · 绕过灯光显示塑料、编织纹理与标签原色">基础色</option>
+            <option value="normal" data-hint="视图空间法线 · 检查曲面连续性与加强筋折角朝向">法线</option>
+            <option value="roughness" data-hint="粗糙度 · 暗部光滑（编织管/镀镍），亮部哑光（工程塑料）">粗糙度</option>
+            <option value="metalness" data-hint="金属度 · 白色为镀镍接头/黄铜/喉箍，黑色为塑料与软管">金属度</option>
+            <option value="ao" data-hint="环境遮蔽 · 检查盆内加强筋凹槽、提手与地面接触遮蔽">环境遮蔽</option>
+            <option value="depth" data-hint="相机深度 · 近亮远暗，检查前后层次">深度</option>
+            <option value="wire" data-hint="纯线框 · 显示当前可见表面的三角网格密度">纯线框</option>
+          </select>
+        </label>
+        <button id="wire" type="button" aria-pressed="false">叠加线框<i aria-hidden="true"></i></button>
+      </div>
+    </footer>
+
+    <div id="four-view-modal" role="dialog" aria-modal="true" aria-label="单体正交四视图检视" hidden>
+      <div class="four-view-head">
+        <h2>单体正交四视图检视（正面 · 右视 · 背面 · 俯视）</h2>
+        <button id="four-view-close" class="four-view-close" type="button">关闭（Esc）</button>
+      </div>
+      <div id="four-view-host"></div>
+    </div>
+
+    <noscript>请开启 JavaScript 以查看三维模型。</noscript>
+  </main>
+  <script type="module" src="./coolant.js"></script>
+</body>
+</html>

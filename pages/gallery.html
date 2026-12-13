@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#151a1c">
+  <meta name="description" content="Three.js 三维展台总览：VC-25B 专机、D350 运输车与四足机甲、纸艺星球、冷却液排放工具、工业储罐与 TRA 自律行者。">
+  <title>展台总览 · 三维档案馆</title>
+  <link rel="icon" href="data:,">
+  <style>
+    :root {
+      color-scheme: dark;
+      --ink: #eef2ee;
+      --muted: #9aa6a1;
+      --line: #ffffff1f;
+      --panel: #1c2325;
+      --accent: #e6ff4d;
+      font-family: "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
+      background: #121719;
+      color: var(--ink);
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; background: radial-gradient(ellipse 80% 60% at 15% 0%, #243033 0%, #121719 62%); }
+    a { color: inherit; text-decoration: none; }
+    .wrap { width: min(1180px, calc(100% - 40px)); margin: 0 auto; padding: clamp(28px, 6vh, 72px) 0 48px; }
+    header { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; padding-bottom: 22px; border-bottom: 1px solid var(--line); }
+    .eyebrow { margin: 0 0 10px; font: 600 11px/1 "Barlow Condensed", "Microsoft YaHei", sans-serif; letter-spacing: .28em; color: var(--accent); text-transform: uppercase; }
+    h1 { margin: 0; font-size: clamp(38px, 7vw, 76px); line-height: .92; letter-spacing: -.045em; font-weight: 700; }
+    h1 span { display: block; margin-top: 10px; font-size: clamp(13px, 1.4vw, 17px); font-weight: 400; letter-spacing: .06em; color: var(--muted); }
+    header p { margin: 0; max-width: 300px; font-size: 13px; line-height: 1.8; color: var(--muted); }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 26px; }
+    .card { position: relative; isolation: isolate; display: flex; flex-direction: column; min-height: 290px; padding: 22px; overflow: hidden; border: 1px solid var(--line); border-radius: 16px; background: linear-gradient(155deg, #222b2d, var(--panel) 58%); transition: transform .18s ease, border-color .18s ease; }
+    .card:hover, .card:focus-visible { transform: translateY(-3px); border-color: var(--card-accent, var(--accent)); outline: none; }
+    .card::before { content: ""; position: absolute; z-index: -1; right: -54px; top: -58px; width: 190px; height: 190px; border-radius: 50%; background: var(--card-accent, var(--accent)); opacity: .12; filter: blur(2px); }
+    .card::after { content: attr(data-index); position: absolute; right: 18px; top: 10px; font: 700 64px/1 "Barlow Condensed", sans-serif; letter-spacing: -.06em; color: #ffffff0d; }
+    .tag { align-self: flex-start; padding: 4px 8px; border: 1px solid var(--line); border-radius: 999px; font-size: 10px; letter-spacing: .14em; color: var(--muted); text-transform: uppercase; }
+    h2 { margin: 42px 0 6px; font-size: clamp(22px, 2.4vw, 30px); line-height: 1.05; letter-spacing: -.03em; }
+    .en { margin: 0 0 14px; font: 600 12px/1.3 "Barlow Condensed", sans-serif; letter-spacing: .16em; color: var(--card-accent, var(--accent)); text-transform: uppercase; }
+    .desc { margin: 0; font-size: 12.5px; line-height: 1.75; color: var(--muted); }
+    .go { display: flex; align-items: center; gap: 8px; margin-top: auto; padding-top: 22px; font-size: 12px; letter-spacing: .04em; }
+    .go i { width: 26px; height: 1px; background: currentColor; transition: width .18s ease; }
+    .card:hover .go i { width: 42px; }
+    footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; margin-top: 26px; padding-top: 18px; border-top: 1px solid var(--line); font-size: 11.5px; color: #77837f; }
+    footer a { color: var(--muted); text-decoration: underline; text-underline-offset: 3px; }
+    @media (max-width: 880px) { .grid { grid-template-columns: repeat(2, 1fr); } header { align-items: flex-start; flex-direction: column; } }
+    @media (max-width: 560px) { .wrap { width: calc(100% - 24px); } .grid { grid-template-columns: 1fr; } .card { min-height: 250px; } h2 { margin-top: 32px; } }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <div>
+        <p class="eyebrow">Three.js / Exhibit Index</p>
+        <h1>三维档案馆<span>十二个独立展台，均可离线打开</span></h1>
+      </div>
+      <p>整机、车辆、机甲、纸艺与工业部件分开展陈。可从两个工业储罐入口分别查看同一张参考图的建模结果。</p>
+    </header>
+
+    <section class="grid" aria-label="展台列表">
+      <a class="card" href="./index.html" style="--card-accent:#6fd3ff" data-index="01">
+        <span class="tag">航空器</span>
+        <h2>VC-25B Bridge</h2>
+        <p class="en">Aircraft Archive</p>
+        <p class="desc">整机外观、部件拆解、双层客舱侧剖与五个舱内热点，附起飞与起落架演示。</p>
+        <span class="go">进入展台 <i></i></span>
+      </a>
+
+      <a class="card" href="./carrier.html" style="--card-accent:#c8d45a" data-index="02">
+        <span class="tag">车辆</span>
+        <h2>D350 六轮运输车</h2>
+        <p class="en">Six-Wheel Carrier</p>
+        <p class="desc">隔离运输涂装、灰绿转运库位、三轴越障与尾舱装卸，支持 45 秒连续运镜。</p>
+        <span class="go">进入展台 <i></i></span>
+      </a>
+
+      <a class="card" href="./walker.html" style="--card-accent:#d9a434" data-index="03">
+        <span class="tag">机甲</span>
+        <h2>D350 四足机甲</h2>
+        <p class="en">Quadruped Walker</p>
+        <p class="desc">生化隔离斜切涂装、四拍快步、落脚时序与 33 秒有声分镜，可切换机位、暂停或拖动时间轴。</p>
+        <span class="go">进入展台 <i></i></span>
+      </a>
+
+      <a class="card" href="./planet.html" style="--card-accent:#e7b86a" data-index="04">
+        <span class="tag">纸艺</span>
+        <h2>纸艺星球 2</h2>
+        <p class="en">Paper Planet</p>
+        <p class="desc">纸层球面、连续纸带与抽屉送纸，含单件预览、模块四视图和球面光照小样。</p>
+        <span class="go">进入展台 <i></i></span>
+      </a>
+
+      <a class="card" href="./coolant.html" style="--card-accent:#4fd39a" data-index="05">
+        <span class="tag">工业部件</span>
+        <h2>EV 冷却液排放工具</h2>
+        <p class="en">Coolant Drain Kit</p>
+        <p class="desc">17L 加强筋 HDPE 接液盆与 Ø19mm 透明编织排放管，支持单体与组合检视。</p>
+        <span class="go">进入展台 <i></i></span>
+      </a>
+
+      <a class="card" href="./tank.html" style="--card-accent:#f4642a" data-index="06">
+        <span class="tag">工业设备</span>
+        <h2>75,000 升工业储罐</h2>
+        <p class="en">Storage Tank</p>
+        <p class="desc">横置碟形封头罐体、鞍座侧板、八条液压支腿、顶部护栏与手轮阀。</p>
+        <span class="go">进入展台 <i></i></span>
+      </a>
+      <a class="card" href="./tank-codex.html" style="--card-accent:#ed885f" data-index="07">
+        <span class="tag">工业设备</span>
+        <h2>工业储罐 · GPT Codex 版</h2>
+        <p class="en">Storage Tank / GPT Codex</p>
+        <p class="desc">同一参考图下的独立建模，可环绕查看弧形护板、端部手轮和曲面铭牌。</p>
+        <span class="go">进入展台 <i></i></span>
+      </a>
+
+      <a class="card" href="./strider.html" style="--card-accent:#b8dc12" data-index="08">
+        <span class="tag">自律机甲</span>
+        <h2>TRA 自律行者</h2>
+        <p class="en">Autonomic Strider</p>
+        <p class="desc">八面体浅薄荷白复合装甲、黑晶充能屏、警示橙凹槽把手、青柠纵轨四足与光泽地面倒影。</p>
+        <span class="go">进入展台 <i></i></span>
+      </a>
+
+      <a class="card" href="./washer.html" style="--card-accent:#24a8d8" data-index="09">
+        <span class="tag">汽车总成</span>
+        <h2>小鹏 MONA M03 洗涤壶与泵</h2>
+        <p class="en">Washer Tank &amp; Pump</p>
+        <p class="desc">98×204×130mm 吹塑 HDPE 储液壶、镂空泵护框、单口立式 PA66 泵与洗涤细管，支持手册蓝对照与一键导出 GLB。</p>
+        <span class="go">进入展台 <i></i></span>
+      </a>
+
+      <a class="card" href="./duskhead.html" style="--card-accent:#f3a142" data-index="10">
+        <span class="tag">概念场景</span>
+        <h2>Duskhead 暮岬海岸村落</h2>
+        <p class="en">The Iron Waves / Stylized Scene</p>
+        <p class="desc">致敬 Corentin Falloux 海岸概念原画：各向异性 Kuwahara 厚涂后处理、万株风吹草海、多层雾中群山、动态云穹、暖光酒馆与收分瞭望塔。</p>
+        <span class="go">进入展台 <i></i></span>
+      </a>
+
+      <a class="card" href="./scout.html" style="--card-accent:#eca629" data-index="11">
+        <span class="tag">资产优化</span>
+        <h2>AR-04 荒漠侦察机器人</h2>
+        <p class="en">Desert Recon Quadruped</p>
+        <p class="desc">原 FBX 保真优化：62.5K→25.7K 顶点分区软硬边重算 + 面积加权法线 + ≤1.8mm 锁边微平、5 通道 PBR 恢复、57 子壳拆解与四足解析 IK 绑定。</p>
+        <span class="go">进入展台 <i></i></span>
+      </a>
+      <a class="card" href="./jiangnan.html" style="--card-accent:#eeab78" data-index="12">
+        <span class="tag">步行场景</span>
+        <h2>江南雨巷 · 一九九六</h2>
+        <p class="en">After Rain / Jiangnan 1996</p>
+        <p class="desc">雨停了，路灯初亮。沿着积水的老街走过副食品店、灰瓦民居和墙边的自行车。</p>
+        <span class="go">进入展台 <i></i></span>
+      </a>
+    </section>
+
+    <footer>
+      <span>本地开发：npm run dev → http://127.0.0.1:5173/gallery.html</span>
+      <a href="./index.html">从航空器档案馆开始 →</a>
+    </footer>
+  </main>
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#293230"><meta name="description" content="环绕查看隔离运输涂装的 D350 六轮科幻运输车，比较三种机位和后期效果。">
+  <title>D350 · 六轮运输车</title><link rel="icon" href="data:,"><link rel="stylesheet" href="./carrier.css">
+</head>
+<body>
+  <main>
+    <canvas id="carrier" tabindex="0" aria-label="D350 三维模型。拖动或方向键旋转，滚轮或加减键缩放，R 键复位。"></canvas>
+    <header><h1>D350<span>六轮运输车</span></h1><p id="channel-hint" aria-live="polite" hidden></p></header>
+    <div id="status" role="status">正在搭建展台…</div>
+    <label id="motion-picker" for="motion-clip">车辆演示
+      <select id="motion-clip"><option value="static">静态展台</option><option value="tour">全程一镜到底</option><option value="arrival">低速进站</option><option value="crossing">三轴越障</option><option value="unloading">尾舱装卸</option></select>
+    </label>
+    <section id="motion-player" aria-label="车辆动画播放控制" hidden>
+      <button id="resume-tour" type="button" hidden>恢复运镜</button>
+      <span id="motion-phase"></span><button id="motion-play" type="button">播放</button>
+      <input id="motion-time" type="range" step="any" min="0" max="12" value="0" aria-label="车辆动画时间">
+      <output id="motion-clock" for="motion-time"></output><button id="motion-replay" type="button">从头播放</button>
+    </section>
+    <footer>
+      <nav aria-label="车辆机位">
+        <button type="button" data-view="hero" aria-pressed="true">参考机位</button>
+        <button type="button" data-view="side" aria-pressed="false">正侧视图</button>
+        <button type="button" data-view="rear" aria-pressed="false">车尾视图</button>
+      </nav>
+      <button id="effects" type="button" aria-pressed="true">后期效果<i aria-hidden="true"></i></button>
+      <div class="display-tools">
+        <label class="channel-control" for="channel"><span>显示通道</span>
+          <select id="channel">
+            <option value="beauty">最终成片</option>
+            <option value="albedo" data-hint="基础色 · 显示车漆、斜纹与铭牌的原色">基础色</option>
+            <option value="normal" data-hint="视图空间法线 · 红、绿、蓝分别编码 X、Y、Z 方向">法线</option>
+            <option value="roughness" data-hint="粗糙度 · 黑色光滑，白色粗糙">粗糙度</option>
+            <option value="metalness" data-hint="金属度 · 黑色为非金属，白色为金属">金属度</option>
+            <option value="ao" data-hint="环境遮蔽 · 暗部表示光线较难到达的凹槽和接触区">环境遮蔽</option>
+            <option value="depth" data-hint="相机深度 · 近处亮，远处暗，范围随车体和视角调整">深度</option>
+            <option value="wire" data-hint="纯线框 · 显示当前可见表面的三角网格">纯线框</option>
+          </select>
+        </label>
+        <button id="wire" type="button" aria-pressed="false">叠加线框<i aria-hidden="true"></i></button>
+      </div>
+    </footer>
+    <noscript>请开启 JavaScript 以显示三维模型。</noscript>
+  </main>
+  <script type="module" src="./carrier.js"></script>
+</body>
+</html>

@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#20262e">
+  <meta name="description" content="AR-04 荒漠侦察四足机器人三维优化展台：原网格保真焊接、五通道完整 PBR 恢复、57 子壳语义切分绑定与四足解析 IK 动作。">
+  <title>AR-04 荒漠侦察机器人 · 原网格保真优化展台</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./scout.css">
+</head>
+<body>
+  <main>
+    <canvas id="scout" tabindex="0" aria-label="AR-04 荒漠侦察四足机器人三维模型。拖动旋转，滚轮缩放，R 键复位。"></canvas>
+    <header>
+      <h1>AR-04 DESERT RECON<span>荒漠侦察四足机器人</span></h1>
+      <p class="spec-line">0.80 × 0.65 × 0.72m · 分区软硬边 + 加权法线 (-58.9% 顶点) · ≤1.8mm 锁边保形平滑 · 5 通道 PBR + 57 子壳绑定</p>
+      <p id="channel-hint" aria-live="polite" hidden></p>
+    </header>
+    <div id="status" role="status">正在搭建三维展台…</div>
+
+    <div class="top-actions">
+      <div class="part-tabs" role="group" aria-label="部件切换">
+        <button type="button" data-part="scene" aria-pressed="true">完整总成</button>
+        <button type="button" data-part="hull" aria-pressed="false">装甲壳体</button>
+        <button type="button" data-part="radar" aria-pressed="false">雷达阵列</button>
+        <button type="button" data-part="legs" aria-pressed="false">四足机构</button>
+      </div>
+      <button id="four-view-btn" type="button" aria-pressed="false">四视图检视</button>
+      <button id="export-glb-btn" type="button">导出 GLB</button>
+    </div>
+
+    <section id="motion-bar" aria-label="机械动作演示控制">
+      <div class="clip-tabs" role="group" aria-label="动作片段">
+        <button type="button" data-clip="scan" aria-pressed="true">雷达巡检</button>
+        <button type="button" data-clip="walk" aria-pressed="false">四足行进</button>
+        <button type="button" data-clip="stow" aria-pressed="false">雷达收纳</button>
+      </div>
+      <div class="motion-transport">
+        <button id="anim-play" type="button" aria-pressed="false">播放</button>
+        <button id="anim-reset" type="button">静态复位</button>
+      </div>
+      <label class="scrub-wrap" for="anim-scrub">
+        <input id="anim-scrub" type="range" min="0" max="8.0" step="0.02" value="0" aria-label="动画时间进度">
+        <span id="anim-readout">0.0s / 8.0s · 静态参考</span>
+      </label>
+    </section>
+
+    <footer>
+      <nav aria-label="观察机位">
+        <button type="button" data-view="hero" aria-pressed="true">参考机位</button>
+        <button type="button" data-view="front">正面光学头</button>
+        <button type="button" data-view="side">侧面轮廓</button>
+        <button type="button" data-view="rear">背面功能舱</button>
+        <button type="button" data-view="top">俯视</button>
+        <button type="button" data-view="radar">雷达特写</button>
+        <button type="button" data-view="leg">支腿关节</button>
+      </nav>
+      <button id="effects" type="button" aria-pressed="true">遮蔽与辉光<i aria-hidden="true"></i></button>
+      <div class="display-tools">
+        <label class="channel-control" for="channel">
+          <span>显示通道</span>
+          <select id="channel">
+            <option value="beauty">最终成片</option>
+            <option value="clay" data-hint="白模 · 中性哑光材质下检查程序化倒角与折面拓扑">白模</option>
+            <option value="albedo" data-hint="基础色 · 绕过灯光显示沙漠涂装、黄色 H 编号与雷达角标">基础色</option>
+            <option value="normal" data-hint="视图空间法线 · 检查折痕法线、倒角高光与圆鼓连续性">法线</option>
+            <option value="roughness" data-hint="粗糙度 · 区分哑光橡胶足垫、砂色甲片与半光金属轴套">粗糙度</option>
+            <option value="metalness" data-hint="金属度 · 高亮处为铰链销轴、膝关节端盖与独眼内圈">金属度</option>
+            <option value="ao" data-hint="环境遮蔽 · 检查六边形眼眶、尾部圆孔与足垫接地接触遮蔽">环境遮蔽</option>
+            <option value="depth" data-hint="相机深度 · 近亮远暗，检查四足外展空间层次">深度</option>
+            <option value="wire" data-hint="纯线框 · 显示优化后的干净工业三角拓扑网格">纯线框</option>
+          </select>
+        </label>
+        <button id="wire" type="button" aria-pressed="false">叠加线框<i aria-hidden="true"></i></button>
+      </div>
+    </footer>
+
+    <div id="four-view-modal" role="dialog" aria-modal="true" aria-label="单体正交四视图检视" hidden>
+      <div class="four-view-head">
+        <h2>单体正交四视图检视（正面 · 右侧 · 背面 · 俯视）</h2>
+        <button id="four-view-close" class="four-view-close" type="button">关闭（Esc）</button>
+      </div>
+      <div id="four-view-host"></div>
+    </div>
+
+    <noscript>请开启 JavaScript 以查看三维模型。</noscript>
+  </main>
+  <script type="module" src="./scout.js"></script>
+</body>
+</html>

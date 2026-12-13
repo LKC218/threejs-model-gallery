@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#2b292a">
+  <meta name="description" content="75,000 升工业储罐交互展台：横置碟形封头储罐、鞍座侧板、液压式支腿、顶部护栏与手轮阀。">
+  <title>75,000 升工业储罐 · 三维交互展台</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./tank.css">
+</head>
+<body>
+  <main>
+    <canvas id="tank" tabindex="0" aria-label="75,000 升工业储罐三维模型。拖动旋转，滚轮缩放，R 键复位。"></canvas>
+    <header>
+      <h1>STORAGE TANK<span>75,000 升工业储罐</span></h1>
+      <p class="spec-line">Ø3.40 × 6.85m 筒体 · 总长 9.19m · 碟形封头 · 75,000 L · 鞍座侧板与液压式支腿</p>
+      <p id="channel-hint" aria-live="polite" hidden></p>
+    </header>
+    <div id="status" role="status">正在搭建三维展台…</div>
+
+    <div class="top-actions">
+      <div class="part-tabs" role="group" aria-label="部件切换">
+        <button type="button" data-part="scene" aria-pressed="true">完整场景</button>
+        <button type="button" data-part="vessel" aria-pressed="false">罐体单体</button>
+      </div>
+      <button id="four-view-btn" type="button" aria-pressed="false">四视图检视</button>
+    </div>
+
+    <footer>
+      <nav aria-label="观察机位">
+        <button type="button" data-view="hero" aria-pressed="true">参考机位</button>
+        <button type="button" data-view="front">手轮端正视</button>
+        <button type="button" data-view="side">正侧</button>
+        <button type="button" data-view="top">俯视</button>
+        <button type="button" data-view="valve">手轮阀近景</button>
+        <button type="button" data-view="label">标识近景</button>
+      </nav>
+      <button id="effects" type="button" aria-pressed="true">环境遮蔽<i aria-hidden="true"></i></button>
+      <div class="display-tools">
+        <label class="channel-control" for="channel">
+          <span>显示通道</span>
+          <select id="channel">
+            <option value="beauty">最终成片</option>
+            <option value="clay" data-hint="白模 · 中性哑光材质下检查封头弧面、侧板与护栏形体">白模</option>
+            <option value="albedo" data-hint="基础色 · 绕过灯光显示涂装分带、文字与斜纹原色">基础色</option>
+            <option value="normal" data-hint="视图空间法线 · 检查封头与筒体过渡、托板弧面朝向">法线</option>
+            <option value="roughness" data-hint="粗糙度 · 暗部光滑（活塞杆、漆面），亮部哑光（侧板、平台）">粗糙度</option>
+            <option value="metalness" data-hint="金属度 · 白色为活塞杆与手轮，黑色为漆面与侧板">金属度</option>
+            <option value="ao" data-hint="环境遮蔽 · 检查托板与罐底、支腿与平台、护栏与罐顶的接触遮蔽">环境遮蔽</option>
+            <option value="depth" data-hint="相机深度 · 近亮远暗，检查前后层次">深度</option>
+            <option value="wire" data-hint="纯线框 · 显示当前可见表面的三角网格密度">纯线框</option>
+          </select>
+        </label>
+        <button id="wire" type="button" aria-pressed="false">叠加线框<i aria-hidden="true"></i></button>
+      </div>
+    </footer>
+
+    <div id="four-view-modal" role="dialog" aria-modal="true" aria-label="单体正交四视图检视" hidden>
+      <div class="four-view-head">
+        <h2>单体正交四视图检视（正面 · 右视 · 背面 · 俯视）</h2>
+        <button id="four-view-close" class="four-view-close" type="button">关闭（Esc）</button>
+      </div>
+      <div id="four-view-host"></div>
+    </div>
+
+    <noscript>请开启 JavaScript 以查看三维模型。</noscript>
+  </main>
+  <script type="module" src="./tank.js"></script>
+</body>
+</html>

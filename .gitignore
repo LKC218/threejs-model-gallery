@@ -1,0 +1,10 @@
+node_modules/
+dist/
+playwright-report/
+test-results/
+.codex-tmp/
+.env
+.env.*
+*.local
+*.log
+*.blend[0-9]*

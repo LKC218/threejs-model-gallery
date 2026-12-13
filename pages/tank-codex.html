@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>工业储罐 · GPT Codex 版</title>
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}body{margin:0;color:#f1f2ec;background:#343236;font:14px system-ui,"Microsoft YaHei",sans-serif}canvas{display:block;width:100vw;height:100dvh;touch-action:none}header,nav{position:fixed;left:clamp(14px,3vw,50px)}header{top:clamp(12px,3vh,32px);pointer-events:none;display:flex;align-items:center;gap:12px;text-shadow:0 1px 5px #222}h1{margin:0;font-size:17px;font-weight:550;letter-spacing:.08em}header span{border-left:1px solid #aba9a2;padding-left:12px;color:#dbdad5;font:13px system-ui}nav{bottom:18px;display:flex;background:#272529ed;padding:5px;border:1px solid #676267;border-radius:7px;gap:3px}button{font:inherit;color:#e5e4dd;background:transparent;border:0;padding:8px 13px;cursor:pointer;border-radius:4px}button[aria-pressed=true]{background:#e6e9dc;color:#242526}button:hover,button:focus-visible{outline:1px solid #f99657}.capture nav,.capture header{display:none}#status{position:fixed;inset:45% 5% auto;text-align:center}button:last-child{border-left:1px solid #58545a}@media(max-width:480px){button{padding:7px 9px}nav{bottom:10px}}
+</style>
+</head>
+<body>
+<canvas tabindex="0" aria-label="工业储罐三维模型。拖动旋转，滚轮缩放，R 键回到参考机位。"></canvas>
+<header><h1>工业储罐</h1><span>GPT Codex 版</span></header>
+<nav aria-label="储罐机位"><button data-view="hero">参考机位</button><button data-view="side">正侧</button><button data-view="rear">背面</button><button data-view="label">铭牌</button><button id="reset">复位</button></nav>
+<div id="status" role="status">正在加载储罐…</div>
+<script type="module" src="./tank-codex.js"></script>
+</body></html>

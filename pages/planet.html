@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>星球 2 · 纸艺模型</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./planet.css">
+</head>
+<body><main id="stage">
+<canvas tabindex="0" aria-label="星球三维模型，拖动旋转，滚轮缩放，按 R 恢复构图"></canvas>
+<header><h1>星球 2</h1></header>
+<div id="views" hidden></div><div id="status" role="status">正在制作纸艺场景…</div>
+<nav aria-label="查看方式"><button data-view="scene" aria-pressed="true">组合场景</button><button data-view="part" aria-pressed="false">单件预览</button><button data-view="sheet" aria-pressed="false">模块四视图</button><button data-view="sample" aria-pressed="false">球面小样</button></nav>
+<section id="controls" aria-label="渲染设置"><button id="finish" type="button" aria-pressed="true">纸感后期</button>
+<details id="tools"><summary>查看工具</summary><div id="inspector">
+<label>查看通道<select id="channel"><option value="beauty">成片</option><option value="clay">白模</option><option value="albedo">基础色</option><option value="ao">SSAO 遮蔽</option><option value="depth">深度</option><option value="normal">几何法线</option><option value="roughness">粗糙度</option><option value="metalness">金属度</option></select></label>
+<label>线框<select id="wire"><option value="off">关闭</option><option value="over">叠加线框</option><option value="only">纯线框</option></select></label>
+<label id="targetLabel">线框对象<select id="wireTarget"><option value="world">全部</option><option value="ribbon">纸带</option><option value="board">留言板</option><option value="safe">保险箱</option><option value="cabinet">抽屉柜</option></select></label>
+</div></details></section>
+<section id="actions" aria-label="动画控制"><select id="clip" aria-label="场景动画"><option value="wind">微风拂纸</option><option value="feed">抽屉送纸</option><option value="notes">便签翻角</option></select><button class="action" id="play">播放微风</button><button class="action" id="still" hidden>回到静态</button></section>
+<section id="parts" hidden aria-label="单件操作"><label>模型 <select id="part"><option value="board">留言板</option><option value="safe">保险箱</option><option value="cabinet">抽屉柜</option></select></label>
+<button id="detail" class="action">支撑侧后方</button>
+<label id="drawerControl" hidden><select id="drawer" aria-label="选择抽屉"><option value="上">上抽屉</option><option value="下">下抽屉</option></select> <input aria-label="抽屉开合" id="slide" type="range" min="0" max="100" value="0"><output id="amount">0%</output></label>
+<button id="mechanism" class="action" hidden></button></section>
+<button id="reset" type="button">恢复构图</button>
+</main><script type="module" src="./planet.js"></script></body></html>
+

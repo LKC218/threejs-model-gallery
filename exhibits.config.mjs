@@ -1,0 +1,135 @@
+/**
+ * 全项目展台与页面单一注册表（Single Source of Truth）。
+ * 构建脚本、结构校验脚本均以此文件为准；新增或删除展台时必须同步更新本文件。
+ */
+
+export const extraPages = ['gallery.html'];
+
+export const exhibits = [
+  {
+    slug: 'vc25b',
+    name: 'VC-25B Bridge 航空器档案馆',
+    html: 'index.html',
+    bundleName: 'app',
+    entryJs: 'src/exhibits/vc25b/app/main.js',
+    srcDir: 'src/exhibits/vc25b',
+    deliverables: ['交付/飞行演示'],
+    docs: ['docs/模块说明/展台模块说明.md', 'docs/建模依据与验收记录.md'],
+  },
+  {
+    slug: 'carrier',
+    name: 'D350 六轮科幻运输车',
+    html: 'carrier.html',
+    bundleName: 'carrier',
+    entryJs: 'src/exhibits/carrier/main.js',
+    srcDir: 'src/exhibits/carrier',
+    deliverables: ['交付/D350运输车'],
+    docs: ['docs/模块说明/科幻运输车展台说明.md'],
+  },
+  {
+    slug: 'walker',
+    name: 'D350 四足机甲',
+    html: 'walker.html',
+    bundleName: 'walker',
+    entryJs: 'src/exhibits/walker/main.js',
+    srcDir: 'src/exhibits/walker',
+    deliverables: ['交付/D350四足机甲'],
+    docs: ['docs/模块说明/四足机甲外甲说明.md'],
+  },
+  {
+    slug: 'planet',
+    name: '纸艺星球 2',
+    html: 'planet.html',
+    bundleName: 'planet',
+    entryJs: 'src/exhibits/planet/main.js',
+    srcDir: 'src/exhibits/planet',
+    deliverables: ['交付/星球二'],
+    docs: ['docs/模块说明/纸艺星球场景说明.md'],
+  },
+  {
+    slug: 'coolant',
+    name: 'EV 冷却液排放工具',
+    html: 'coolant.html',
+    bundleName: 'coolant',
+    entryJs: 'src/exhibits/coolant/main.js',
+    srcDir: 'src/exhibits/coolant',
+    deliverables: ['交付/冷却液排放工具'],
+    docs: ['docs/模块说明/冷却液排放工具说明.md'],
+  },
+  {
+    slug: 'tank',
+    name: '75,000 升工业储罐',
+    html: 'tank.html',
+    bundleName: 'tank',
+    entryJs: 'src/exhibits/tank/main.js',
+    srcDir: 'src/exhibits/tank',
+    deliverables: ['交付/工业储罐'],
+    docs: ['docs/模块说明/工业储罐展台说明.md'],
+  },
+  {
+    slug: 'tank-codex',
+    name: '工业储罐 · GPT Codex 版',
+    html: 'tank-codex.html',
+    bundleName: 'tank-codex',
+    entryJs: 'src/exhibits/tank-codex/main.js',
+    srcDir: 'src/exhibits/tank-codex',
+    deliverables: ['交付/工业储罐-Codex'],
+    docs: ['docs/模块说明/工业储罐展台说明.md'],
+  },
+  {
+    slug: 'strider',
+    name: 'TRA 自律行者',
+    html: 'strider.html',
+    bundleName: 'strider',
+    entryJs: 'src/exhibits/strider/main.js',
+    srcDir: 'src/exhibits/strider',
+    deliverables: ['交付/TRA自律行者'],
+    docs: ['docs/模块说明/自律行者展台说明.md'],
+  },
+  {
+    slug: 'washer',
+    name: '小鹏 MONA M03 洗涤壶与泵',
+    html: 'washer.html',
+    bundleName: 'washer',
+    entryJs: 'src/exhibits/washer/main.js',
+    srcDir: 'src/exhibits/washer',
+    deliverables: ['交付/小鹏洗涤壶与洗涤泵'],
+    docs: [],
+  },
+  {
+    slug: 'duskhead',
+    name: 'Duskhead 暮岬海岸村落',
+    html: 'duskhead.html',
+    bundleName: 'duskhead',
+    entryJs: 'src/exhibits/duskhead/main.js',
+    srcDir: 'src/exhibits/duskhead',
+    deliverables: ['交付/暮岬海岸村落'],
+    docs: [],
+  },
+  {
+    slug: 'scout',
+    name: 'AR-04 荒漠侦察四足机器人',
+    html: 'scout.html',
+    bundleName: 'scout',
+    entryJs: 'src/exhibits/scout/main.js',
+    srcDir: 'src/exhibits/scout',
+    deliverables: ['交付/荒漠侦察四足机器人'],
+    docs: [],
+  },
+  {
+    slug: 'jiangnan',
+    name: '江南雨巷 · 一九九六',
+    html: 'jiangnan.html',
+    bundleName: 'jiangnan',
+    entryJs: 'src/exhibits/jiangnan/main.js',
+    srcDir: 'src/exhibits/jiangnan',
+    deliverables: ['交付/江南雨巷'],
+    docs: ['docs/模块说明/江南雨巷说明.md'],
+  },
+];
+
+export const pages = [...extraPages, ...exhibits.map(exhibit => exhibit.html)];
+
+export const entryPoints = Object.fromEntries(
+  exhibits.map(exhibit => [exhibit.bundleName, exhibit.entryJs]),
+);

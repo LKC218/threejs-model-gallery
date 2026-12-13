@@ -1,0 +1,214 @@
+{
+  "errors": [],
+  "views": [
+    {
+      "name": "entry",
+      "label": "巷口",
+      "frame": 63,
+      "calls": 98,
+      "triangles": 900994,
+      "points": 0,
+      "lines": 0,
+      "width": 1920,
+      "height": 1080,
+      "position": [
+        -0.47422229059716187,
+        1.65,
+        0.75
+      ],
+      "heading": -0.13962634015954636
+    },
+    {
+      "name": "lane",
+      "label": "巷中",
+      "frame": 67,
+      "calls": 96,
+      "triangles": 900706,
+      "points": 0,
+      "lines": 0,
+      "width": 1920,
+      "height": 1080,
+      "position": [
+        1.9670270284758742,
+        1.65,
+        -10.3
+      ],
+      "heading": 0.017453292519943295
+    },
+    {
+      "name": "water",
+      "label": "积水",
+      "frame": 71,
+      "calls": 98,
+      "triangles": 900994,
+      "points": 0,
+      "lines": 0,
+      "width": 1920,
+      "height": 1080,
+      "position": [
+        -0.3847371898676171,
+        0.29,
+        -1.4
+      ],
+      "heading": -0.19198621771937624
+    },
+    {
+      "name": "wires",
+      "label": "晚霞",
+      "frame": 75,
+      "calls": 70,
+      "triangles": 875782,
+      "points": 0,
+      "lines": 0,
+      "width": 1920,
+      "height": 1080,
+      "position": [
+        -0.9963841709556511,
+        1.65,
+        -1
+      ],
+      "heading": -0.4537856055185257
+    },
+    {
+      "name": "shop",
+      "label": "永兴商店",
+      "frame": 79,
+      "calls": 72,
+      "triangles": 876070,
+      "points": 0,
+      "lines": 0,
+      "width": 1920,
+      "height": 1080,
+      "position": [
+        2.3875190443892333,
+        1.6,
+        -6
+      ],
+      "heading": 1.0821041362364843
+    },
+    {
+      "name": "window",
+      "label": "窗下",
+      "frame": 83,
+      "calls": 70,
+      "triangles": 875782,
+      "points": 0,
+      "lines": 0,
+      "width": 1920,
+      "height": 1080,
+      "position": [
+        -0.051147451696656354,
+        1.6,
+        -8.9
+      ],
+      "heading": -1.117010721276371
+    },
+    {
+      "name": "bike",
+      "label": "单车",
+      "frame": 87,
+      "calls": 96,
+      "triangles": 900706,
+      "points": 0,
+      "lines": 0,
+      "width": 1920,
+      "height": 1080,
+      "position": [
+        0.08443380317110191,
+        1.15,
+        -1.2
+      ],
+      "heading": -0.8552113334772214
+    },
+    {
+      "name": "car",
+      "label": "车灯",
+      "frame": 91,
+      "calls": 96,
+      "triangles": 900706,
+      "points": 0,
+      "lines": 0,
+      "width": 1920,
+      "height": 1080,
+      "position": [
+        1.3572287303352994,
+        1.35,
+        -22
+      ],
+      "heading": -0.12217304763960307
+    },
+    {
+      "name": "turn",
+      "label": "支巷",
+      "frame": 95,
+      "calls": 70,
+      "triangles": 875782,
+      "points": 0,
+      "lines": 0,
+      "width": 1920,
+      "height": 1080,
+      "position": [
+        0.5118024337858333,
+        1.65,
+        -13.8
+      ],
+      "heading": -1.3439035240356338
+    },
+    {
+      "name": "back",
+      "label": "回望",
+      "frame": 99,
+      "calls": 72,
+      "triangles": 876070,
+      "points": 0,
+      "lines": 0,
+      "width": 1920,
+      "height": 1080,
+      "position": [
+        2.7169765274664366,
+        1.65,
+        -17
+      ],
+      "heading": -3.2986722862692828
+    }
+  ],
+  "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 (0x00002882) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "branch": [
+    6.16517114690969,
+    1.7260772977035777,
+    -15.108842085200472
+  ],
+  "walk": {
+    "start": {
+      "frame": 191,
+      "calls": 98,
+      "triangles": 900962,
+      "points": 0,
+      "lines": 0,
+      "width": 1280,
+      "height": 720,
+      "position": [
+        -0.47422229059716187,
+        1.65,
+        0.75
+      ],
+      "heading": -0.13962634015954636
+    },
+    "end": {
+      "frame": 1479,
+      "calls": 98,
+      "triangles": 901010,
+      "points": 0,
+      "lines": 0,
+      "width": 1280,
+      "height": 720,
+      "position": [
+        0.2280215206133852,
+        1.6523946306872217,
+        -4.1116760569319295
+      ],
+      "heading": -0.13962634015954636
+    },
+    "framesPerSecond": 107.2
+  }
+}

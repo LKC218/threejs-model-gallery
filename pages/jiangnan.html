@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+  <title>江南雨巷 · 一九九六</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./jiangnan.css">
+</head>
+<body>
+  <canvas id="street" tabindex="0" aria-label="雨后老街，拖动观察，使用方向键行走"></canvas>
+  <div id="intro">
+    <small>一九九六年　·　盛夏</small>
+    <h1>江南雨巷</h1>
+    <div id="status" role="status">正在点亮街灯…</div>
+  </div>
+  <nav>
+    <button id="sound" aria-label="环境声" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3Z"/><path class="off" d="m16 10 5 5m0-5-5 5"/><path class="on" d="M15 8q4 4 0 8m3-11q7 7 0 14"/></svg></button>
+    <button id="help" aria-label="操作说明" aria-expanded="false">?</button>
+  </nav>
+  <aside hidden>
+    <strong>江南雨巷　·　一九九六</strong>
+    <p>W A S D 或方向键行走，按住 Shift 快走。拖动环顾，双击锁定视角，Esc 释放鼠标。</p>
+    <p>触屏左侧滑动行走，右侧转头。</p>
+    <button id="home">回到巷口</button><button id="quality">画质 · 自动</button><button id="full">全屏</button>
+  </aside>
+  <div id="pad"><i></i></div>
+  <script type="module" src="./jiangnan.js"></script>
+</body>
+</html>

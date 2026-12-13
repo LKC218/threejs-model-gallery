@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#e7ecef">
+  <meta name="description" content="小鹏 MONA M03 挡风玻璃洗涤壶与洗涤泵总成三维程序化建模展台与 GLB 导出工作台（严格对标维修手册 D01-WM2024-13-0068 / 0067 / 7500 / 0066）。">
+  <title>小鹏 MONA M03 洗涤壶与洗涤泵总成 · 三维建模审阅展台</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./washer.css">
+</head>
+<body>
+  <main>
+    <canvas id="washer" tabindex="0" aria-label="小鹏 MONA M03 洗涤壶与洗涤泵总成三维模型。拖动旋转，滚轮缩放，R 键复位。"></canvas>
+    <header>
+      <h1>MONA M03 WASHER<span>洗涤壶与洗涤泵总成</span></h1>
+      <p class="spec-line">98×204×130mm 吹塑 HDPE 储液壶 · PA66-GF 单出口立式泵 · Ø7.6mm 洗涤细管 · 仅建手册蓝色件</p>
+      <div id="audit-pill" class="audit-pill">正在校验网格与包络…</div>
+      <p id="channel-hint" aria-live="polite" hidden></p>
+    </header>
+    <div id="status" role="status">正在搭建三维审阅展台…</div>
+
+    <div class="top-actions">
+      <div class="mode-tabs" role="group" aria-label="外观模式切换">
+        <button type="button" data-quick-mode="beauty" aria-pressed="true">实车材质</button>
+        <button type="button" data-quick-mode="manual-blue" aria-pressed="false">手册蓝对照</button>
+        <button type="button" data-quick-mode="clay" aria-pressed="false">灰模光影</button>
+      </div>
+      <div class="part-tabs" role="group" aria-label="部件过滤">
+        <button type="button" data-part="assembly" aria-pressed="true">完整总成</button>
+        <button type="button" data-part="tank" aria-pressed="false">洗涤壶</button>
+        <button type="button" data-part="pump" aria-pressed="false">洗涤泵</button>
+      </div>
+      <button id="engine-bay-btn" type="button" aria-pressed="false">前舱延伸管段</button>
+      <button id="four-view-btn" type="button" aria-pressed="false">四视图检视</button>
+      <button id="export-glb-btn" type="button">一键导出 GLB</button>
+    </div>
+
+    <footer>
+      <nav aria-label="手册对标机位">
+        <button type="button" data-view="a01" aria-pressed="true">0068 正外侧</button>
+        <button type="button" data-view="a02" aria-pressed="false">0067 右后斜视</button>
+        <button type="button" data-view="a03" aria-pressed="false">7500 泵与底框</button>
+        <button type="button" data-view="a04" aria-pressed="false">0066 灰模角度</button>
+        <button type="button" data-view="earA" aria-pressed="false">前上耳A特写</button>
+        <button type="button" data-view="inboard" aria-pressed="false">后内侧加液口</button>
+      </nav>
+      <button id="effects" type="button" aria-pressed="true">环境遮蔽<i aria-hidden="true"></i></button>
+      <div class="display-tools">
+        <label class="channel-control" for="channel">
+          <span>通道</span>
+          <select id="channel">
+            <option value="beauty">实车成片</option>
+            <option value="manual-blue" data-hint="手册蓝对照 · 还原维修手册 A01/A02 蓝色高亮，便于直观叠图核对轮廓与护框">手册蓝高亮</option>
+            <option value="clay" data-hint="灰模光影 · 对标手册 A04 (0066)，检查吹塑曲面、合模筋与卡爪关系">无纹理灰模</option>
+            <option value="albedo" data-hint="基础色 · 绕过灯光显示 HDPE、PA66、EPDM 与镀锌衬套本色">基础色</option>
+            <option value="normal" data-hint="法线 · 检查吹塑圆角平滑连续性、泵体环筋与镂空护框朝向">法线</option>
+            <option value="roughness" data-hint="粗糙度 · 区分镀锌衬套、微磨砂白塑、咬花泵壳与哑光胶圈">粗糙度</option>
+            <option value="metalness" data-hint="金属度 · 白色为镀锌衬套与插座铜插片，黑色为塑料与橡胶">金属度</option>
+            <option value="ao" data-hint="环境遮蔽 · 检查泵腔凹槽、镂空护框内侧与卡爪贴合阴影">环境遮蔽</option>
+            <option value="depth" data-hint="相机深度 · 近亮远暗，检查前后层次与净距">深度</option>
+            <option value="wire" data-hint="纯线框 · 检查流形放样与车削三角网格分布">纯线框</option>
+          </select>
+        </label>
+        <button id="wire" type="button" aria-pressed="false">叠加线框<i aria-hidden="true"></i></button>
+      </div>
+    </footer>
+
+    <div id="four-view-modal" role="dialog" aria-modal="true" aria-label="单体正交四视图检视" hidden>
+      <div class="four-view-head">
+        <h2>正交四视图检视（正外侧 -X · 前视 +Z · 后视 -Z · 俯视 +Y）</h2>
+        <button id="four-view-close" class="four-view-close" type="button">关闭（Esc）</button>
+      </div>
+      <div id="four-view-host"></div>
+    </div>
+
+    <noscript>请开启 JavaScript 以查看三维模型。</noscript>
+  </main>
+  <script type="module" src="./washer.js"></script>
+</body>
+</html>

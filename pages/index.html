@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#182c3c" />
+    <meta
+      name="description"
+      content="查看 VC-25B Bridge 过渡型总统专机的三维外观、部件拆解、正交图纸、双层客舱和任务展项。"
+    />
+    <title>VC-25B Bridge · 航空器档案馆</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="./app.css" />
+  </head>
+  <body>
+    <a class="skip" href="#stage">跳到交互展台</a>
+    <header class="mast">
+      <div class="wrap mast-inner">
+        <a class="brand" href="./" aria-label="航空器档案馆首页"
+          ><span id="brand-mark"></span>航空器档案馆</a
+        >
+        <nav aria-label="主导航">
+          <a href="#stage" class="current">交互展台</a
+          ><a href="./gallery.html">全部展台</a
+          ><button data-dialog="sources">资料索引 <span aria-hidden="true">↗</span></button>
+        </nav>
+      </div>
+    </header>
+    <main class="wrap">
+      <section class="intro" aria-labelledby="title">
+        <div>
+          <p class="kicker"><span></span> 总统专机系列</p>
+          <h1 id="title">VC-25B <i>Bridge</i></h1>
+        </div>
+        <div class="intro-note">
+          <strong>过渡型总统专机</strong>
+          <p>以波音 747-8I 为基础，在正式换代的 VC-25B 投入使用前承担总统航空运输任务。</p>
+        </div>
+      </section>
+      <section id="stage" aria-label="航空器交互展台" tabindex="-1">
+        <div class="exhibit">
+          <div class="stage-left" id="viewport">
+            <div class="field" id="field">
+              <canvas
+                id="plane"
+                tabindex="0"
+                aria-label="航空器三维模型，方向键旋转，加减键缩放，R 键复位"
+              ></canvas>
+              <canvas hidden id="concept" aria-label="任务概念动画"></canvas>
+              <div id="pins"></div>
+              <span id="gear-tag" hidden></span>
+              <div class="field-head">
+                <span class="view-tag"><i></i><span id="view-title">整机外观</span></span>
+                <button
+                  class="square expand"
+                  aria-label="展开视窗"
+                  title="展开视窗"
+                  data-action="expand"
+                ></button>
+              </div>
+              <div class="field-foot">
+                <span id="camera-label">自由观察</span
+                ><span class="ruler" id="ruler"><i></i><span>10 米</span></span>
+              </div>
+            </div>
+            <div id="flight-controls" hidden>
+              <button data-flight-play type="button">播放</button>
+              <input type="range" min="0" max="36" step="0.01" value="0" aria-label="飞行演示时间" />
+              <output aria-live="off">0.0 / 36 秒</output>
+              <button data-flight-speed type="button" aria-label="切换播放速度">1× 常速</button>
+              <button data-flight-reset type="button">重置</button>
+            </div>
+            <div id="assembly-controls" hidden>
+              <label for="spread">拆解程度</label>
+              <input id="spread" type="range" min="0" max="100" step="1" value="0" />
+              <output for="spread" id="spread-value" aria-live="off">0%</output>
+              <button id="spread-toggle" type="button">全部展开</button>
+            </div>
+            <div class="toolstrip" id="tools">
+              <span class="hint" id="hint" title="聚焦模型后，用方向键旋转、加减键缩放、R 键复位"></span>
+              <div class="actions">
+                <button class="square" title="缩小" aria-label="缩小" data-action="minus"></button
+                ><button class="square" title="放大" aria-label="放大" data-action="plus"></button>
+                <span class="vrule"></span
+                ><button class="reset" title="复位视角" data-action="reset"></button>
+              </div>
+            </div>
+            <div id="playbar" class="toolstrip" hidden>
+              <button id="play"></button><progress max="12000" value="0" aria-label="演示进度"></progress
+              ><span id="clock">0 / 12 秒</span
+              ><button id="restart" class="square" aria-label="重置动画" title="重置动画"></button>
+            </div>
+          </div>
+          <aside id="panel" aria-label="展项说明"></aside>
+        </div>
+      </section>
+      <section class="gallery" aria-labelledby="navtitle">
+        <div class="section-head">
+          <h2 id="navtitle">展项导航</h2>
+          <div class="rule"></div>
+        </div>
+        <div class="cards" id="cards"></div>
+      </section>
+      <footer>
+        <span>航空器档案馆</span><button data-dialog="sources">模型依据与公开来源 ↗</button>
+      </footer>
+      <div id="announcer" role="status" class="sr"></div>
+    </main>
+    <dialog id="sources">
+      <div class="dialog-head">
+        <div>
+          <p class="kicker">公开资料</p>
+          <h2>资料索引</h2>
+        </div>
+        <button class="square" data-close aria-label="关闭资料索引"></button>
+      </div>
+      <div id="source-list"></div>
+    </dialog>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

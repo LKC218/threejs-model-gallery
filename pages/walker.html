@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#141716"><meta name="description" content="观看 D350 四足机甲从四拍行走到驻足演练的完整分镜，可切换机位、暂停或拖动时间轴查看足部动作。">
+  <title>D350 · 四足机甲展台</title><link rel="icon" href="data:,"><link rel="stylesheet" href="./walker.css">
+</head>
+<body>
+  <main>
+    <canvas id="walker" tabindex="0" aria-label="D350 四足机甲三维模型。拖动或方向键旋转，滚轮或加减键缩放，R 键复位。"></canvas>
+    <header><h1>D350<span>四足机甲 · 隔离护卫</span></h1><p id="channel-hint" aria-live="polite" hidden></p></header>
+    <div id="status" role="status">正在搭建机甲展台…</div>
+    <div id="top-controls">
+      <button id="sound-toggle" type="button" aria-pressed="false" title="点击启用或静音程序化机械与火药音效">点击开音效<i aria-hidden="true"></i></button>
+      <label id="motion-picker" for="motion-clip">演练分镜
+        <select id="motion-clip">
+          <option value="sequence">完整流程</option>
+          <option value="walk">四足行进</option>
+          <option value="salvo">全程火力演练</option>
+          <option value="deploy">发射部署开舱</option>
+          <option value="fire">导弹齐射特写</option>
+          <option value="idle">待机散热巡检</option>
+          <option value="stance">四足重心压低</option>
+          <option value="static">静态参考姿态</option>
+        </select>
+      </label>
+    </div>
+    <section id="motion-player" aria-label="机甲动作控制" hidden>
+      <button id="resume-tour" type="button" hidden>恢复运镜</button>
+      <span id="motion-phase"></span>
+      <button id="motion-play" type="button">暂停</button>
+      <input id="motion-time" type="range" step="any" min="0" max="33" value="0" aria-label="动作时间">
+      <output id="motion-clock" for="motion-time"></output>
+      <button id="motion-reset" type="button">静态复位</button>
+    </section>
+    <footer>
+      <nav aria-label="机甲机位">
+        <button type="button" data-view="hero" aria-pressed="true">参考机位</button>
+        <button type="button" data-view="front" aria-pressed="false">正面</button>
+        <button type="button" data-view="side" aria-pressed="false">右侧</button>
+        <button type="button" data-view="rear" aria-pressed="false">背面</button>
+        <button type="button" data-view="top" aria-pressed="false">俯视</button>
+      </nav>
+      <button id="effects" type="button" aria-pressed="true">后期效果<i aria-hidden="true"></i></button>
+      <div class="display-tools">
+        <label class="channel-control" for="channel"><span>显示通道</span>
+          <select id="channel">
+            <option value="beauty">最终成片</option>
+            <option value="clay" data-hint="白模 · 中性哑光灰模，用于核对体积与光影转折">白模</option>
+            <option value="albedo" data-hint="基础色 · 显示涂装、标识与地台原色">基础色</option>
+            <option value="normal" data-hint="视图法线 · 检查倒角与表面朝向">法线</option>
+            <option value="roughness" data-hint="粗糙度 · 黑色光滑，白色粗糙">粗糙度</option>
+            <option value="metalness" data-hint="金属度 · 黑色为非金属，白色为金属">金属度</option>
+            <option value="ao" data-hint="环境遮蔽 · 检查装甲缝隙与接地遮蔽">环境遮蔽</option>
+            <option value="depth" data-hint="相机深度 · 近处亮，远处暗">深度</option>
+            <option value="wire" data-hint="纯线框 · 显示当前可见三角网格">纯线框</option>
+          </select>
+        </label>
+        <button id="wire" type="button" aria-pressed="false">叠加线框<i aria-hidden="true"></i></button>
+      </div>
+    </footer>
+    <noscript>请开启 JavaScript 以显示三维模型。</noscript>
+  </main>
+  <script type="module" src="./walker.js"></script>
+</body>
+</html>

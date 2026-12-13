@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#142429">
+  <meta name="description" content="Duskhead 暮岬海岸村落（铁浪之境）Three.js 手绘风格化三维场景复刻，致敬 Corentin Falloux 概念插画。">
+  <title>Duskhead 暮岬海岸村落 · Three.js 风格化场景展台</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./duskhead.css">
+</head>
+<body>
+  <main>
+    <canvas id="duskhead" tabindex="0" aria-label="Duskhead 暮岬海岸村落三维场景。拖动旋转，滚轮缩放，R 键回到原画主视角，空格键切换氛围动态。"></canvas>
+    <header>
+      <h1>DUSKHEAD<span>暮岬海岸村落 · The Iron Waves</span></h1>
+      <p class="spec-line">概念图复刻致敬 Corentin Falloux · 干画笔程序化贴图 · 冷青空气透视 · 支持 360° 自由环绕</p>
+      <div id="audit-pill" class="audit-pill">正在校验场景几何与锚点…</div>
+      <p id="channel-hint" aria-live="polite" hidden></p>
+    </header>
+    <div id="status" role="status">正在绘建海岸村落与海雾天空…</div>
+
+    <footer>
+      <nav aria-label="精选机位">
+        <button type="button" data-view="hero" aria-pressed="true">原画主视角</button>
+        <button type="button" data-view="tavern" aria-pressed="false">酒馆暖门</button>
+        <button type="button" data-view="bridge" aria-pressed="false">廊桥拱门</button>
+        <button type="button" data-view="tower" aria-pressed="false">海岸瞭望塔</button>
+        <button type="button" data-view="iso" aria-pressed="false">等轴测沙盘</button>
+        <button type="button" data-view="aerial" aria-pressed="false">高空俯瞰</button>
+        <button type="button" data-view="rear" aria-pressed="false">背侧检视</button>
+      </nav>
+
+      <div class="motion-tools" role="group" aria-label="氛围动态控制">
+        <button id="play-toggle" type="button" aria-pressed="true">暂停氛围</button>
+        <button id="reset-static" type="button">静态基准 (t=0)</button>
+      </div>
+
+      <div class="display-tools">
+        <label class="channel-control" for="painterly">
+          <span>画风</span>
+          <select id="painterly">
+            <option value="soft">原画厚涂</option>
+            <option value="strong">浓郁油画</option>
+            <option value="off">清晰 3D</option>
+          </select>
+        </label>
+        <button id="effects" type="button" aria-pressed="true">环境遮蔽</button>
+        <label class="channel-control" for="channel">
+          <span>通道</span>
+          <select id="channel">
+            <option value="beauty">水粉成片</option>
+            <option value="clay" data-hint="白模通道 · 剥离贴图与海雾，核对山坡地形、酒馆双坡顶与桥塔体块比例">白模体块</option>
+            <option value="albedo" data-hint="基础色 · 检查干画笔程序化纹理、草坡土路色阶与墙体灰泥笔触">基础色</option>
+            <option value="normal" data-hint="法线 · 检查折痕棱线、球化灌木法线过渡与建筑墙面朝向">法线</option>
+            <option value="depth" data-hint="深度通道 · 近亮远暗，核对酒馆 → 廊桥瞭望塔 → 远海角三层空气纵深">深度</option>
+            <option value="ao" data-hint="环境遮蔽 · 检查屋檐、门洞凹陷、半木构梁柱与岩石接触阴影">环境遮蔽</option>
+            <option value="wire" data-hint="纯线框 · 检查山坡地形密度、带洞挤出墙体与动态飘旗网格拓扑">纯线框</option>
+          </select>
+        </label>
+        <button id="wire" type="button" aria-pressed="false">叠加线框</button>
+      </div>
+    </footer>
+
+    <noscript>请开启 JavaScript 以查看三维海岸村落场景。</noscript>
+  </main>
+  <script type="module" src="./duskhead.js"></script>
+</body>
+</html>
